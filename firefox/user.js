@@ -20,6 +20,7 @@ user_pref("browser.shopping.experience2023.ads.userEnabled", false);
 user_pref("browser.shopping.experience2023.autoOpen.enabled", false);
 user_pref("browser.shopping.experience2023.autoOpen.userEnabled", false);
 user_pref("browser.startup.page", 3); // restore previous tabs on startup
+user_pref("browser.toolbars.bookmarks.visibility", "never");
 user_pref("browser.urlbar.clickSelectsAll", false);
 user_pref("browser.urlbar.suggest.quicksuggest.nonsponsored", false);
 user_pref("browser.urlbar.suggest.quicksuggest.sponsored", false);
