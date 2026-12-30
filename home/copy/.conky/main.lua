@@ -1,5 +1,6 @@
 package.path = './.conky/?.lua;' .. package.path
 require('cairo')
+require('cairo_xlib')
 require('draw')
 require('iops')
 require('lib')

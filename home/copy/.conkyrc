@@ -3,6 +3,11 @@ require('lib')
 require('os')
 
 local home = os.getenv('HOME')
+local conky_dir = home .. '/.conky'
+local lua_load = conky_dir .. '/main.lua;'
+	.. conky_dir .. '/iops.lua;'
+	.. conky_dir .. '/power.lua;'
+--	.. conky_dir .. '/zfs.lua;'
 local personal = home .. '/Personal'
 local shared = home .. '/Shared'
 
@@ -26,7 +31,7 @@ conky.config = {
 	font = 'DejaVu Sans Mono:size=9',
 	gap_x = 16,
 	gap_y = 16,
-	lua_load = '~/.conky/main.lua ~/.conky/iops.lua ~/.conky/power.lua ~/.conky/zfs.lua',
+	lua_load = lua_load,
 	lua_draw_hook_post = 'draw',
 	lua_draw_hook_pre = 'query',
 	minimum_height = 5,

@@ -12,3 +12,6 @@ append_path="$home_path/append";
 for f in $(ls -A $append_path); do
 	cat "$append_path/$f" >> "$HOME/$f";
 done
+
+cd "$HOME/.config" \
+	&& git clone --recurse-submodules "-j$(nproc)" git@github.com:dubrowgn/nvim.git

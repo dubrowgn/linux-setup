@@ -58,10 +58,9 @@ comp_dir="$HOME/.local/share/bash-completion/completions" \
 	|| exit
 
 # setup node.js repo
-if prompt "Install node?"; then
+if prompt "Add nodejs repo?"; then
 	curl -sL https://deb.nodesource.com/setup_current.x | \
 			sudo -E bash - \
-		&& npm completion > "$comp_dir/npm" \
 		|| exit
 fi
 
@@ -151,6 +150,7 @@ sudo apt-get update \
 		sd \
 		smartmontools \
 		speedcrunch \
+		sshfs \
 		sublime-text \
 		tree \
 		tlp \
@@ -161,6 +161,7 @@ sudo apt-get update \
 	|| exit
 
 git lfs completion bash > "$comp_dir/git-lfs" \
+	&& npm completion > "$comp_dir/npm" \
 	|| exit
 
 sudo systemctl enable --now tlp.service
@@ -218,6 +219,6 @@ wget https://github.com/dubrowgn/renamer/releases/download/v1.4.0/renamer-1.4.0-
 # steam
 if prompt "Install Steam client?"; then
 	wget https://steamcdn-a.akamaihd.net/client/installer/steam.deb \
-		&& sudo dpkg -i steam.deb \
+		&& sudo apt install ./steam.deb \
 		|| exit
 fi
